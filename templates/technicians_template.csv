@@ -1,0 +1,1 @@
+technician_id,name,phone_number,email,preferred_language,availability_status,available_date,available_time_window,job_acceptance,call_status,call_attempt_count,last_call_at,next_follow_up_at,call_summary,manual_review_required,last_error,updated_at

@@ -1,0 +1,6 @@
+technician_id,name,phone_number,email,preferred_language,availability_status,available_date,available_time_window,job_acceptance,call_status,call_attempt_count,last_call_at,next_follow_up_at,call_summary,manual_review_required,last_error,updated_at
+tech-1001,Avery Chen,+15555550101,avery.chen@example.com,en,unknown,,,not_discussed,not_called,0,,,,false,,
+tech-1002,Blake Ortiz,+15555550102,blake.ortiz@example.com,en,unknown,,,not_discussed,not_called,0,,,,false,,
+tech-1003,Casey Nguyen,+15555550103,casey.nguyen@example.com,en,unknown,,,not_discussed,not_called,0,,,,false,,
+tech-1004,Drew Patel,+15555550104,drew.patel@example.com,en,unknown,,,not_discussed,not_called,0,,,,false,,
+tech-1005,Ellis Brooks,+15555550105,ellis.brooks@example.com,en,unknown,,,not_discussed,not_called,0,,,,false,,

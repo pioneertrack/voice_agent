@@ -1,0 +1,38 @@
+{
+  "message": {
+    "type": "end-of-call-report",
+    "endedReason": "assistant-ended-call",
+    "startedAt": "2026-10-22T15:00:00Z",
+    "endedAt": "2026-10-22T15:02:00Z",
+    "cost": 0.16,
+    "call": {
+      "id": "REPLACE_WITH_PROVIDER_CALL_ID",
+      "status": "ended"
+    },
+    "customer": {
+      "number": "+15555550101",
+      "name": "Avery Chen",
+      "externalId": "REPLACE_WITH_INTERNAL_CALL_ID"
+    },
+    "analysis": {
+      "summary": "Example only. The application confirms availability from the technician's words.",
+      "structuredData": {
+        "availability_status": "confirmed",
+        "available_date": "2026-10-27",
+        "available_time_window": "12:00-17:00",
+        "job_acceptance": "accepted",
+        "callback_requested": false,
+        "callback_time": "",
+        "summary": "Confirmed Tuesday afternoon.",
+        "evidence": "Yes, Tuesday afternoon works and I can take the job."
+      }
+    },
+    "artifact": {
+      "transcript": "AI: Is now a good time?\nUser: Yes, Tuesday afternoon works and I can take the job.",
+      "messages": [
+        {"role": "assistant", "message": "Is now a good time for a quick question?"},
+        {"role": "user", "message": "Yes, Tuesday afternoon works and I can take the job."}
+      ]
+    }
+  }
+}

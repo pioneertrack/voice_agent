@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technician outreach</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Northline scheduling</p>
+      <h1>Technician outreach</h1>
+    </div>
+    <div class="top-actions">
+      <span id="mode-pill" class="pill">Loading</span>
+      <button id="credentials-button" type="button" class="secondary">Credentials</button>
+      <button id="key-button" type="button">Operator key</button>
+    </div>
+  </header>
+  <p id="banner" class="banner"></p>
+  <section class="toolbar">
+    <button id="run-demo" type="button">Run demonstration outreach</button>
+    <button id="show-sheet" type="button" class="secondary">View spreadsheet</button>
+    <label>Campaign <select id="filter-campaign"><option value="">All</option></select></label>
+    <label>Call status <select id="filter-status"><option value="">All</option></select></label>
+    <label>Availability <select id="filter-availability"><option value="">All</option></select></label>
+    <label>Search <input id="filter-query" type="search" placeholder="Name or id" /></label>
+  </section>
+  <section id="settings-panel" class="sheet" hidden>
+    <h2>Credentials</h2>
+    <p class="muted">Saved on this computer. Secret boxes stay blank; a saved value is shown only as a short hint. Leave a secret blank to keep it.</p>
+    <form id="settings-form">
+      <div class="settings-grid">
+        <fieldset>
+          <legend>Application</legend>
+          <label>New operator key <input id="set-api-key" type="password" autocomplete="off" placeholder="Leave blank to keep the current key" /></label>
+          <div class="checks">
+            <label><input id="set-demo" type="checkbox" /> Demonstration mode</label>
+            <label><input id="set-real" type="checkbox" /> Allow real calls</label>
+          </div>
+          <label>Authorized test numbers <input id="set-numbers" placeholder="+15551234567" /></label>
+          <label>Company <input id="set-company" /></label>
+          <label>Job description <input id="set-job" /></label>
+          <label>Time window <input id="set-window" placeholder="08:00-17:00" /></label>
+          <label>Timezone <input id="set-timezone" placeholder="America/New_York" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Vapi</legend>
+          <label>API key <input id="set-vapi-key" type="password" autocomplete="off" /></label>
+          <label>Assistant id <input id="set-assistant" autocomplete="off" /></label>
+          <label>Phone number id <input id="set-phone" autocomplete="off" /></label>
+          <label>Webhook secret <input id="set-webhook" type="password" autocomplete="off" /></label>
+          <label>Public webhook URL <input id="set-server-url" placeholder="https://your-host/webhooks/vapi" /></label>
+          <label class="check-line"><input id="set-transient" type="checkbox" /> Use a transient assistant</label>
+        </fieldset>
+        <fieldset>
+          <legend>Google Sheets</legend>
+          <label>Spreadsheet id <input id="set-sheet-id" autocomplete="off" /></label>
+          <label>Tab name <input id="set-sheet-name" /></label>
+          <label>Service-account JSON <textarea id="set-google-json" placeholder="Paste the JSON key here to replace the saved account"></textarea></label>
+          <p id="set-google-email" class="muted"></p>
+          <label class="check-line"><input id="set-clear-google" type="checkbox" /> Remove the saved service account</label>
+        </fieldset>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit">Save credentials</button>
+      </div>
+      <ul id="settings-problems"></ul>
+    </form>
+  </section>
+  <p id="notice" class="notice" hidden></p>
+  <section id="stats" class="stats"></section>
+  <section class="grid">
+    <article>
+      <h2>Technicians</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Technician</th>
+              <th>Call</th>
+              <th>Availability</th>
+              <th>Acceptance</th>
+              <th>Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="technicians"></tbody>
+        </table>
+      </div>
+    </article>
+    <article>
+      <h2>Recent activity</h2>
+      <ol id="activity" class="activity"></ol>
+    </article>
+  </section>
+  <section id="sheet-panel" class="sheet" hidden>
+    <h2>Spreadsheet preview</h2>
+    <p id="sheet-note"></p>
+    <div class="table-wrap" id="sheet-table"></div>
+  </section>
+  <dialog id="key-dialog">
+    <form method="dialog">
+      <h2>Operator key</h2>
+      <p>Actions and the credentials form require this key. It stays in this browser tab. Vendor secrets are entered under Credentials.</p>
+      <input id="api-key" type="password" autocomplete="off" />
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary" type="submit">Close</button>
+        <button id="save-key" value="default" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="review-dialog">
+    <form id="review-form">
+      <h2>Review result</h2>
+      <p id="review-summary"></p>
+      <label>Decision
+        <select id="review-decision">
+          <option value="approve">Approve the extracted result</option>
+          <option value="correct">Correct it</option>
+        </select>
+      </label>
+      <label>Availability
+        <select id="review-status">
+          <option value="confirmed">confirmed</option>
+          <option value="tentative">tentative</option>
+          <option value="unavailable">unavailable</option>
+          <option value="callback_requested">callback requested</option>
+          <option value="unknown">unknown</option>
+        </select>
+      </label>
+      <label>Date <input id="review-date" type="date" /></label>
+      <label>Time window <input id="review-window" placeholder="12:00-17:00" /></label>
+      <label>Note <input id="review-note" maxlength="500" /></label>
+      <div class="dialog-actions">
+        <button type="button" id="review-cancel" class="secondary">Cancel</button>
+        <button type="submit">Save review</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
